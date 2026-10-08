@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import EmptyState from './components/EmptyState';
+import { ToastProvider } from './components/Toast';
 import { AppProvider } from './state/AppContext';
 import Landing from './pages/Landing';
 import Onboarding from './pages/Onboarding';
@@ -25,6 +26,7 @@ function NotFound() {
 export default function App() {
   return (
     <AppProvider>
+    <ToastProvider>
     <BrowserRouter>
       <div className="min-h-screen bg-paper font-body text-ink">
         <a
@@ -51,12 +53,13 @@ export default function App() {
               INTERNCONNECT · FIND WORK THAT FITS
             </p>
             <p className="font-body text-sm text-ink/55">
-              P0 scaffold — <Link to="/discover" className="text-signal hover:underline">browse the preview</Link>
+              Prototype demo listings — <Link to="/discover" className="text-signal hover:underline">browse internships</Link>
             </p>
           </div>
         </footer>
       </div>
     </BrowserRouter>
+    </ToastProvider>
     </AppProvider>
   );
 }

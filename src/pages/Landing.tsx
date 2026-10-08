@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Route, Stamp, Target } from 'lucide-react';
 import MatchStamp from '../components/MatchStamp';
 import InternshipRow from '../components/InternshipRow';
-import { previewInternships } from '../data/seed';
+import { useApp } from '../state/AppContext';
 
 const steps = [
   {
@@ -23,6 +23,8 @@ const steps = [
 ];
 
 export default function Landing() {
+  const { profile, scoredInternships } = useApp();
+  const preview = scoredInternships.slice(0, 3);
   return (
     <div>
       {/* Hero — one orchestrated trajectory line, no gradients */}
@@ -42,7 +44,7 @@ export default function Landing() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
-                to="/start"
+                to={profile ? '/discover' : '/start'}
                 className="inline-flex min-h-[48px] items-center gap-2 bg-signal px-6 font-body text-base font-semibold text-white hover:bg-ink"
               >
                 Find my match <ArrowRight size={18} aria-hidden="true" />
@@ -100,8 +102,8 @@ export default function Landing() {
           </Link>
         </div>
         <ul className="mt-2">
-          {previewInternships.map((internship) => (
-            <InternshipRow key={internship.id} internship={internship} />
+          {preview.map((job) => (
+            <InternshipRow key={job.id} job={job} />
           ))}
         </ul>
       </section>

@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import Stat from '../components/Stat';
 import InternshipRow from '../components/InternshipRow';
-import { previewInternships } from '../data/seed';
+import { useApp } from '../state/AppContext';
 
 // P0 structural Dashboard — real stats/readiness/gaps land in P3.
+// (P2: rows render live data for compile compatibility; no new functionality.)
 export default function Dashboard() {
+  const { scoredInternships } = useApp();
   return (
     <div className="py-10">
       <p className="font-mono text-xs text-pine">DASHBOARD</p>
@@ -41,8 +43,8 @@ export default function Dashboard() {
         <section aria-labelledby="rec-heading">
           <h2 id="rec-heading" className="font-display text-xl font-semibold">Recommended for you</h2>
           <ul className="mt-2">
-            {previewInternships.slice(0, 2).map((internship) => (
-              <InternshipRow key={internship.id} internship={internship} />
+            {scoredInternships.slice(0, 2).map((job) => (
+              <InternshipRow key={job.id} job={job} />
             ))}
           </ul>
         </section>
