@@ -1,6 +1,7 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import EmptyState from './components/EmptyState';
+import { AppProvider } from './state/AppContext';
 import Landing from './pages/Landing';
 import Onboarding from './pages/Onboarding';
 import Discover from './pages/Discover';
@@ -23,6 +24,7 @@ function NotFound() {
 
 export default function App() {
   return (
+    <AppProvider>
     <BrowserRouter>
       <div className="min-h-screen bg-paper font-body text-ink">
         <a
@@ -55,5 +57,6 @@ export default function App() {
         </footer>
       </div>
     </BrowserRouter>
+    </AppProvider>
   );
 }
