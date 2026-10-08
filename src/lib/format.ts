@@ -1,4 +1,25 @@
 // Shared display helpers — single place for currency, dates, match labels.
+import type { ApplicationStatus } from '../types';
+
+export const STATUS_ORDER: ApplicationStatus[] = [
+  'applied',
+  'reviewing',
+  'interview',
+  'offer',
+  'rejected',
+];
+
+const STATUS_LABELS: Record<ApplicationStatus, string> = {
+  applied: 'Applied',
+  reviewing: 'Reviewing',
+  interview: 'Interview',
+  offer: 'Offer',
+  rejected: 'Rejected',
+};
+
+export function statusLabel(status: ApplicationStatus): string {
+  return STATUS_LABELS[status];
+}
 
 export function formatINR(amount: number): string {
   return `₹${amount.toLocaleString('en-IN')}/mo`;
