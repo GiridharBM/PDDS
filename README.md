@@ -1,32 +1,78 @@
-# React + TypeScript + Vite
+# InternConnect
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Problem:** young people struggle to find internships — job boards offer
+endless scrolling with no signal about where a student can actually win.
 
-Currently, two official plugins are available:
+**Solution:** InternConnect stamps every internship with a transparent
+0–100 match score computed from the student's skills, interests,
+experience level and location/mode preferences, then guides them from
+discovery → apply → track → close skill gaps.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Core features
 
-## React Compiler
+- Landing with profile-aware calls to action
+- Student onboarding with chip-based skills/interests and inline validation
+- Internship discovery with search, filters (category, mode, location,
+  stipend) and sorting (match, deadline, stipend)
+- Internship detail with match breakdown, missing-skill gaps, save + apply
+- Dashboard with profile readiness, live stats, top matches, skill gaps
+  and a persisted learning list
+- Application tracker with status workflow and withdraw
+- All state persisted in localStorage; demo reset in the footer
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technology stack
 
-## Expanding the Oxlint configuration
+React 19 + TypeScript + Vite, react-router-dom, Tailwind CSS v4
+(CSS-first `@theme`), lucide-react. No backend, no database, no auth,
+no AI APIs. Fonts: Space Grotesk (display), Work Sans (body),
+JetBrains Mono (data).
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## How to run
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # development server
+npm run build    # type-check + production build
+npx tsx scripts/verify-p1.ts  # foundation checks
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+See `DEMO.md` for a 2-minute demonstration script.
+
+## Architecture summary
+
+```
+src/types.ts          # StudentProfile, Internship, Application, MatchResult
+src/data/seed.ts      # 16 fictional demo internships (deadlines Nov 2026–Jan 2027)
+src/lib/match.ts      # deterministic matching engine (pure functions)
+src/lib/storage.ts    # versioned localStorage with safe fallbacks
+src/lib/format.ts     # display helpers (currency, dates, labels)
+src/state/            # AppContext provider + usePersistentState hook
+src/components/      # Navbar, MatchStamp, InternshipRow, Filters, Toast, …
+src/pages/            # Landing, Onboarding, Discover, Detail, Dashboard, Applications
+```
+
+Derived data (`scoredInternships`, readiness, gaps) is memoized from
+profile + seed and never persisted. Match scores are never stored inside
+applications — they recompute when the profile changes.
+
+## Matching algorithm
+
+Deterministic and explainable, in `src/lib/match.ts`:
+
+```
+total = 50·skill + 25·interest + 15·experience + 10·location  → 0–100
+```
+
+- **Skill:** normalized overlap `|student ∩ job| / |job|` (aliases:
+  `js→javascript`, `reactjs→react`, `ml→machine learning`, …)
+- **Interest:** 1.0 direct category hit, 0.3 related (explicit map), else 0
+- **Experience:** exact 1.0, one level apart 0.6, two levels 0.2
+- **Location:** mode hit 0.6 + location hit 0.4 (remote-aware)
+
+No profile → neutral 50 ("no signal yet"), never a fake precise score.
+
+## Demo data note
+
+All 16 internship listings feature fictional companies and are labelled
+in the UI as demo listings for prototype evaluation. They do not imply
+live hiring.

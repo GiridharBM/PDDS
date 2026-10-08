@@ -1,8 +1,8 @@
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import EmptyState from './components/EmptyState';
-import { ToastProvider } from './components/Toast';
-import { AppProvider } from './state/AppContext';
+import { ToastProvider, useToast } from './components/Toast';
+import { AppProvider, useApp } from './state/AppContext';
 import Landing from './pages/Landing';
 import Onboarding from './pages/Onboarding';
 import Discover from './pages/Discover';
@@ -20,6 +20,25 @@ function NotFound() {
         actionTo="/"
       />
     </div>
+  );
+}
+
+function ResetDemoButton() {
+  const { resetAll } = useApp();
+  const toast = useToast();
+  const navigate = useNavigate();
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        resetAll();
+        toast('Demo data cleared.');
+        navigate('/');
+      }}
+      className="inline-flex min-h-[44px] items-center font-mono text-xs text-ink/55 underline decoration-ink/25 underline-offset-4 hover:text-signal"
+    >
+      Reset demo
+    </button>
   );
 }
 
@@ -55,6 +74,7 @@ export default function App() {
             <p className="font-body text-sm text-ink/55">
               Prototype demo listings — <Link to="/discover" className="text-signal hover:underline">browse internships</Link>
             </p>
+            <ResetDemoButton />
           </div>
         </footer>
       </div>
