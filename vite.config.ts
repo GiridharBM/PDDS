@@ -4,5 +4,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Project site lives under /PDDS/ on GitHub Pages.
+  base: '/PDDS/',
   plugins: [react(), tailwindcss()],
 })

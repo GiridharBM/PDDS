@@ -43,10 +43,12 @@ function ResetDemoButton() {
 }
 
 export default function App() {
+  // Matches vite `base` (/PDDS/ in production, / locally if unchanged).
+  const basename = import.meta.env.BASE_URL.replace(/\/+$/, '');
   return (
     <AppProvider>
     <ToastProvider>
-    <BrowserRouter>
+    <BrowserRouter basename={basename || undefined}>
       <div className="min-h-screen bg-paper font-body text-ink">
         <a
           href="#main"
