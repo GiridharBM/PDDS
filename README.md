@@ -1,5 +1,7 @@
 # InternConnect
 
+**Live demo:** https://GiridharBM.github.io/PDDS/
+
 **Problem:** young people struggle to find internships — job boards offer
 endless scrolling with no signal about where a student can actually win.
 
