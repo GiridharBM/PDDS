@@ -18,7 +18,7 @@ discovery → apply → track → close skill gaps.
   stipend) and sorting (match, deadline, stipend)
 - Internship detail with match breakdown, missing-skill gaps, save + apply
 - Dashboard with profile readiness, live stats, top matches, skill gaps
-  and a persisted learning list
+  and a persisted learning list that links each skill to a free resource
 - Application tracker with status workflow and withdraw
 - All state persisted in localStorage; demo reset in the footer
 

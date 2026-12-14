@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Inbox, Plus, X } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink, Inbox, Plus, X } from 'lucide-react';
+import { learningResource } from '../data/learning';
 import Stat from '../components/Stat';
 import InternshipRow from '../components/InternshipRow';
 import ApplicationRow from '../components/ApplicationRow';
@@ -58,7 +59,11 @@ export default function Dashboard() {
         ? learning.filter((item) => item !== skill)
         : [...learning, skill],
     });
-    toast(exists ? `Removed ${skill} from learning list.` : `Added ${skill} to learning list.`);
+    toast(
+      exists
+        ? `Removed ${skill} from learning list.`
+        : `Added ${skill} — learn it free at ${learningResource(skill).source}.`,
+    );
   };
 
   return (
@@ -196,23 +201,37 @@ export default function Dashboard() {
             {learning.length > 0 && (
               <div className="mt-4">
                 <h3 className="font-mono text-xs text-ink/55">YOUR LEARNING LIST</h3>
-                <ul className="mt-2 flex flex-wrap gap-2" aria-label="Learning list">
-                  {learning.map((skill) => (
-                    <li
-                      key={skill}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 bg-mist px-2.5 font-mono text-xs"
-                    >
-                      {skill}
-                      <button
-                        type="button"
-                        onClick={() => toggleLearning(skill)}
-                        aria-label={`Remove ${skill} from learning list`}
-                        className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center hover:text-signal"
+                <ul className="mt-2 space-y-2" aria-label="Learning list">
+                  {learning.map((skill) => {
+                    const resource = learningResource(skill);
+                    return (
+                      <li
+                        key={skill}
+                        className="flex min-h-[44px] items-center justify-between gap-2 border border-mist px-3 py-1.5"
                       >
-                        <X size={14} aria-hidden="true" />
-                      </button>
-                    </li>
-                  ))}
+                        <div className="min-w-0">
+                          <p className="truncate font-mono text-xs font-medium">{skill}</p>
+                          <a
+                            href={resource.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Learn ${skill} free at ${resource.source} (opens in a new tab)`}
+                            className="inline-flex items-center gap-1 font-body text-xs font-medium text-signal hover:underline"
+                          >
+                            {resource.source} <ExternalLink size={12} aria-hidden="true" />
+                          </a>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => toggleLearning(skill)}
+                          aria-label={`Remove ${skill} from learning list`}
+                          className="inline-flex min-h-[32px] min-w-[32px] shrink-0 items-center justify-center hover:text-signal"
+                        >
+                          <X size={14} aria-hidden="true" />
+                        </button>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             )}
