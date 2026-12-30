@@ -12,13 +12,26 @@ discovery → apply → track → close skill gaps.
 
 ## Demo
 
-[![InternConnect ranking internships by match score for an invented student](docs/media/demo.gif)](https://portfolio-nine-sepia-69.vercel.app/work/internconnect)
+https://github.com/user-attachments/assets/6a22b4d0-f271-46c0-a9c9-7f8a157e7c4a
 
 An invented student fills in a short profile, sees 16 internships ranked by match score, opens the top one to see why it scored 90, and adds the missing skill to a learning list.
 
 *All listings are fictional. The score is a fixed formula, not AI.*
 
-[Watch the full-quality video and read the case study](https://portfolio-nine-sepia-69.vercel.app/work/internconnect)
+[Read the case study](https://portfolio-nine-sepia-69.vercel.app/work/internconnect)
+
+## How to use it
+
+There is nothing to install. Use the [live app](https://GiridharBM.github.io/PDDS/), or run it yourself with the steps in [How to run](#how-to-run).
+
+1. Open the app and fill in your profile: skills, interests, experience and location.
+2. Go to **Discover** to see the internships ranked by match score.
+3. Narrow the list by category, work mode, location or stipend.
+4. Open an internship to see how its score was worked out and which skills you are missing.
+5. Add a missing skill to your learning list, then find it on the **Dashboard** with a free resource.
+6. Save or apply, and follow your progress in **Applications**.
+
+The listings are fictional, and everything is saved only in your browser.
 
 ## Core features
 
