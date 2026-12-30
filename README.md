@@ -10,6 +10,16 @@ endless scrolling with no signal about where a student can actually win.
 experience level and location/mode preferences, then guides them from
 discovery → apply → track → close skill gaps.
 
+## Demo
+
+[![InternConnect ranking internships by match score for an invented student](docs/media/demo.gif)](https://portfolio-nine-sepia-69.vercel.app/work/internconnect)
+
+An invented student fills in a short profile, sees 16 internships ranked by match score, opens the top one to see why it scored 90, and adds the missing skill to a learning list.
+
+*All listings are fictional. The score is a fixed formula, not AI.*
+
+[Watch the full-quality video and read the case study](https://portfolio-nine-sepia-69.vercel.app/work/internconnect)
+
 ## Core features
 
 - Landing with profile-aware calls to action
