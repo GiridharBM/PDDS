@@ -6,7 +6,7 @@ export type { Internship } from '../types';
 /**
  * Demo/sample internship listings for the InternConnect prototype.
  * Companies are fictional and illustrative — they do not imply live hiring.
- * All deadlines are after Oct 2026 (Nov 2026 – Jan 2027).
+ * All deadlines fall between Feb and Apr 2027.
  */
 export const internships: Internship[] = [
   {
@@ -30,7 +30,7 @@ export const internships: Internship[] = [
     stipendMonthly: 35000,
     durationWeeks: 12,
     experienceRequired: 'beginner',
-    deadline: '2026-12-15',
+    deadline: '2027-03-15',
     perks: ['Mentor pairing', 'Hybrid flexibility', 'Letter of recommendation'],
   },
   {
@@ -54,7 +54,7 @@ export const internships: Internship[] = [
     stipendMonthly: 30000,
     durationWeeks: 16,
     experienceRequired: 'beginner',
-    deadline: '2026-11-30',
+    deadline: '2027-02-28',
     perks: ['Free lunch', 'Production on-call shadowing'],
   },
   {
@@ -78,7 +78,7 @@ export const internships: Internship[] = [
     stipendMonthly: 28000,
     durationWeeks: 12,
     experienceRequired: 'beginner',
-    deadline: '2026-11-20',
+    deadline: '2027-02-20',
     perks: ['Fully remote', 'Flexible hours', 'Certificate'],
   },
   {
@@ -102,7 +102,7 @@ export const internships: Internship[] = [
     stipendMonthly: 50000,
     durationWeeks: 24,
     experienceRequired: 'intermediate',
-    deadline: '2026-12-01',
+    deadline: '2027-03-01',
     perks: ['GPU credits', 'Paper-reading group', 'PPO track'],
   },
   {
@@ -126,7 +126,7 @@ export const internships: Internship[] = [
     stipendMonthly: 32000,
     durationWeeks: 12,
     experienceRequired: 'beginner',
-    deadline: '2026-12-10',
+    deadline: '2027-03-10',
     perks: ['Portfolio reviews', 'Studio workstation', 'Client exposure'],
   },
   {
@@ -150,7 +150,7 @@ export const internships: Internship[] = [
     stipendMonthly: 60000,
     durationWeeks: 24,
     experienceRequired: 'intermediate',
-    deadline: '2026-11-15',
+    deadline: '2027-02-15',
     perks: ['PPO track', 'Free meals', 'Relocation support'],
   },
   {
@@ -174,7 +174,7 @@ export const internships: Internship[] = [
     stipendMonthly: 40000,
     durationWeeks: 16,
     experienceRequired: 'intermediate',
-    deadline: '2026-12-20',
+    deadline: '2027-03-20',
     perks: ['Fully remote', 'AWS credits lab', 'SRE mentorship'],
   },
   {
@@ -198,7 +198,7 @@ export const internships: Internship[] = [
     stipendMonthly: 38000,
     durationWeeks: 12,
     experienceRequired: 'intermediate',
-    deadline: '2026-11-25',
+    deadline: '2027-02-25',
     perks: ['Certification stipend', 'CTF team', 'Audit shadowing'],
   },
   {
@@ -222,7 +222,7 @@ export const internships: Internship[] = [
     stipendMonthly: 35000,
     durationWeeks: 16,
     experienceRequired: 'beginner',
-    deadline: '2026-12-05',
+    deadline: '2027-03-05',
     perks: ['Fully remote', 'Festival-season bonus', 'Direct founder access'],
   },
   {
@@ -246,7 +246,7 @@ export const internships: Internship[] = [
     stipendMonthly: 45000,
     durationWeeks: 16,
     experienceRequired: 'intermediate',
-    deadline: '2026-12-18',
+    deadline: '2027-03-18',
     perks: ['Research mentor', 'Canteen', 'Conference support'],
   },
   {
@@ -270,7 +270,7 @@ export const internships: Internship[] = [
     stipendMonthly: 25000,
     durationWeeks: 8,
     experienceRequired: 'beginner',
-    deadline: '2026-11-18',
+    deadline: '2027-02-18',
     perks: ['Fully remote', 'Async-first', 'Case-study coaching'],
   },
   {
@@ -294,7 +294,7 @@ export const internships: Internship[] = [
     stipendMonthly: 33000,
     durationWeeks: 12,
     experienceRequired: 'beginner',
-    deadline: '2027-01-08',
+    deadline: '2027-04-08',
     perks: ['Play Store credit', 'Travel-testing trips', 'Mentor pairing'],
   },
   {
@@ -318,7 +318,7 @@ export const internships: Internship[] = [
     stipendMonthly: 55000,
     durationWeeks: 24,
     experienceRequired: 'advanced',
-    deadline: '2026-11-12',
+    deadline: '2027-02-12',
     perks: ['Compute cluster', 'Publication support', 'PPO track'],
   },
   {
@@ -342,7 +342,7 @@ export const internships: Internship[] = [
     stipendMonthly: 40000,
     durationWeeks: 12,
     experienceRequired: 'intermediate',
-    deadline: '2026-12-28',
+    deadline: '2027-03-28',
     perks: ['Field visits', 'Founder mentorship', 'PM book library'],
   },
   {
@@ -366,7 +366,7 @@ export const internships: Internship[] = [
     stipendMonthly: 42000,
     durationWeeks: 12,
     experienceRequired: 'beginner',
-    deadline: '2027-01-12',
+    deadline: '2027-04-12',
     perks: ['AWS exam voucher', 'Fully remote', 'Playbook byline'],
   },
   {
@@ -390,7 +390,7 @@ export const internships: Internship[] = [
     stipendMonthly: 30000,
     durationWeeks: 12,
     experienceRequired: 'beginner',
-    deadline: '2027-01-05',
+    deadline: '2027-04-05',
     perks: ['Social-impact bonus', 'Tamil-mentor pairing', 'Certificate'],
   },
 ];

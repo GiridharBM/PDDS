@@ -31,7 +31,7 @@ export default function Landing() {
       <section aria-labelledby="hero-heading" className="border-b border-mist py-12 sm:py-16">
         <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <p className="font-mono text-xs text-pine">Built for students · No fake listings</p>
+            <p className="font-mono text-xs text-pine">Built for students · Demo listings</p>
             <h1 id="hero-heading" className="mt-3 font-display text-4xl font-bold sm:text-6xl">
               Stop scrolling.
               <br />
